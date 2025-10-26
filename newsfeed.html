@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Newsfeed</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      margin: 0;
+      background-color: #f5f7fa;
+      color: #222;
+    }
+
+    header {
+      background-color: #004aad;
+      color: white;
+      padding: 1em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.5em;
+    }
+
+    button {
+      background: #ffcc00;
+      border: none;
+      padding: 0.5em 1em;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #ffdb4d;
+    }
+
+    #news-container {
+      padding: 1em;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .article {
+      background: white;
+      border-radius: 6px;
+      padding: 1em;
+      margin-bottom: 1em;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .article img {
+      max-width: 100%;
+      border-radius: 4px;
+    }
+
+    .article h2 {
+      margin-top: 0.5em;
+      font-size: 1.2em;
+    }
+
+    .article a {
+      text-decoration: none;
+      color: #004aad;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1em;
+      color: #666;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📰 My Newsfeed</h1>
+    <button id="refresh">🔄 Refresh</button>
+  </header>
+
+  <main id="news-container">
+    <p>Loading latest news...</p>
+  </main>
+
+  <footer>
+    <p>Sample Newsfeed App — Built with HTML, CSS & JS</p>
+  </footer>
+
+  <script>
+    const newsContainer = document.getElementById("news-container");
+    const refreshBtn = document.getElementById("refresh");
+
+    // Sample hardcoded news
+    const sampleNews = [
+      {
+        title: "New AI Model Breakthrough Announced",
+        description: "Researchers have unveiled a new AI model that promises faster training and improved accuracy across multiple domains.",
+        url: "https://example.com/ai-news",
+        urlToImage: "https://picsum.photos/800/400?random=1"
+      },
+      {
+        title: "Mars Rover Sends Stunning Photos Back to Earth",
+        description: "NASA’s Mars rover captured breathtaking images of the red planet's landscape, giving scientists new insights.",
+        url: "https://example.com/mars",
+        urlToImage: "https://picsum.photos/800/400?random=2"
+      },
+      {
+        title: "Global Markets Rally After Tech Stock Surge",
+        description: "Major tech firms saw their stocks rise significantly this week, driving optimism across global markets.",
+        url: "https://example.com/markets",
+        urlToImage: "https://picsum.photos/800/400?random=3"
+      },
+      {
+        title: "New Renewable Energy Record Set in 2025",
+        description: "Renewable energy production has reached a record high, accounting for more than 50% of global electricity.",
+        url: "https://example.com/energy",
+        urlToImage: "https://picsum.photos/800/400?random=4"
+      }
+    ];
+
+    function loadNews() {
+      newsContainer.innerHTML = "";
+      sampleNews.forEach(article => {
+        const div = document.createElement("div");
+        div.classList.add("article");
+        div.innerHTML = `
+          ${article.urlToImage ? `<img src="${article.urlToImage}" alt="news image">` : ""}
+          <h2>${article.title}</h2>
+          <p>${article.description}</p>
+          <a href="${article.url}" target="_blank">Read more →</a>
+        `;
+        newsContainer.appendChild(div);
+      });
+    }
+
+    refreshBtn.addEventListener("click", () => {
+      // Shuffle the articles for a “refresh” effect
+      sampleNews.sort(() => Math.random() - 0.5);
+      loadNews();
+    });
+
+    // Load news on page start
+    loadNews();
+  </script>
+</body>
+</html>
